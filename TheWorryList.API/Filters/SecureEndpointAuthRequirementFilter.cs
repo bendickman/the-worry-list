@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace TheWorryList.API.Filters
@@ -21,10 +21,7 @@ namespace TheWorryList.API.Filters
             {
                 new OpenApiSecurityRequirement
                 {
-                    [new OpenApiSecurityScheme
-                    {
-                        Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "token" }
-                    }] = new List<string>()
+                    [new OpenApiSecuritySchemeReference("token", context.Document)] = new List<string>()
                 }
             };
         }

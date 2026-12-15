@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using TheWorryList.Persistence;
 using TheWorryList.API.Extensions;
+using FluentValidation;
 using FluentValidation.AspNetCore;
 using TheWorryList.Application.Features.WorryItems;
 using TheWorryList.API.Middleware;
 using Microsoft.AspNetCore.Identity;
 using TheWorryList.Domain.Identity;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Microsoft.Net.Http.Headers;
 using TheWorryList.API.Filters;
 using Microsoft.AspNetCore.Authorization;
@@ -20,11 +21,9 @@ builder.Services.AddControllers(config =>
                     config.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true; 
                     var policy = new AuthorizationPolicyBuilder(JwtBearerDefaults.AuthenticationScheme).RequireAuthenticatedUser().Build();
                     config.Filters.Add(new AuthorizeFilter(policy));
-                })
-                .AddFluentValidation(config => 
-                {
-                    config.RegisterValidatorsFromAssemblyContaining<Create>();
                 });
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssemblyContaining<Create>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
     {
@@ -76,7 +75,7 @@ else
 {
     app.Use(async (context, next) => 
     {
-        context.Response.Headers.Add("Strict-Transport-Security", "max-age=31536000");
+        context.Response.Headers.Append("Strict-Transport-Security", "max-age=31536000");
         await next.Invoke();
     });
 }
@@ -90,11 +89,8 @@ app.UseCors("CorsPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.UseEndpoints(config => 
-{
-    config.MapControllers();
-    config.MapFallbackToController("Index", "Fallback");
-});
+app.MapControllers();
+app.MapFallbackToController("Index", "Fallback");
 
 using var scope = app.Services.CreateScope();
 var services = scope.ServiceProvider;

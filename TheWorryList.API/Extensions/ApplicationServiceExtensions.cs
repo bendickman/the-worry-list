@@ -60,8 +60,7 @@ namespace TheWorryList.API.Extensions
                 });
             });
 
-            services.AddMediatR(typeof(List.Handler).Assembly);
-            services.AddAutoMapper(typeof(Application.Core.MappingProfiles).Assembly);
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<List.Handler>());
             services.AddScoped<IUserAccessor, UserAccessor>();
 
             return services;
