@@ -1,4 +1,3 @@
-using AutoMapper;
 using FluentValidation;
 using MediatR;
 using TheWorryList.Application.Core;
@@ -27,16 +26,13 @@ namespace TheWorryList.Application.Features.WorryItems
         public class Handler : IRequestHandler<Command, Result<Unit>>
         {
             private readonly DataContext _context;
-            private readonly IMapper _mapper;
             private readonly IUserAccessor _userAccessor;
 
             public Handler(
                 DataContext context,
-                IMapper mapper,
                 IUserAccessor userAccessor)
             {
                 _context = context;
-                _mapper = mapper;
                 _userAccessor = userAccessor;
             }
             public async Task<Result<Unit>> Handle(Command request, CancellationToken cancellationToken)
@@ -53,8 +49,7 @@ namespace TheWorryList.Application.Features.WorryItems
 
                 if (worryItem is null) return null;
 
-                worryItem.ModifiedDate = DateTime.UtcNow;
-                _mapper.Map(request.WorryItem, worryItem);
+                worryItem.ApplyUpdate(request.WorryItem);
                 worryItem.AppUser = user;
 
                 var result = await _context.SaveChangesAsync() > 0;

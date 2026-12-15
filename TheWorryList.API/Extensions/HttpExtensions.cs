@@ -20,8 +20,8 @@ namespace TheWorryList.API.Extensions
                 totalPages,
             };
 
-            response.Headers.Add(_paginationHeaderName, JsonConvert.SerializeObject(paginationHeader));
-            response.Headers.Add("Access-Control-Expose-Headers", _paginationHeaderName);
+            response.Headers.Append(_paginationHeaderName, JsonConvert.SerializeObject(paginationHeader));
+            response.Headers.Append("Access-Control-Expose-Headers", _paginationHeaderName);
         }        
     }
 }
