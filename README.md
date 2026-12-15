@@ -46,7 +46,7 @@ Inspired by Jason Taylor's [Clean Architecture](https://github.com/jasontaylorde
 
 **Front end:** React 18, TypeScript, MobX, React Router, Formik, Yup, Axios, Semantic UI React.
 
-**Delivery:** Dockerfile (multi-stage, `mcr.microsoft.com/dotnet/aspnet:10.0`), GitHub Actions to build and push the image, Fly.io configuration.
+**Delivery:** multi-stage Dockerfile on `mcr.microsoft.com/dotnet/aspnet:10.0`, with a `fly.toml` for hosting on Fly.io.
 
 ## Running locally
 
